@@ -635,3 +635,7 @@ html[data-tema="escuro"] #visita .vi-pino span { color: #ecf2ee; background: #18
 @media (max-width: 560px) {
   #visita .vi-pino span { margin-top: 0; transform: translateX(calc(50% + 54px)); }
 }
+/* v3.3: o menu curto só aparece quando cabe numa linha; a marca nunca quebra */
+.menu-curto a, .marca-nome, .marca-nome small { white-space: nowrap; }
+@media (max-width: 1180px) { .menu-curto { display: none; } .topo .marca { margin-right: auto; } }
+@media (max-width: 349px) { .topo .bt-p { padding-inline: 14px; } .topo-acoes { gap: 6px; } .marca { gap: 8px; } .marca-nome { font-size: 16px; } }
