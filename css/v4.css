@@ -1,0 +1,102 @@
+/* Vertebrale v4.1 · a cara da clínica: tijolo branco, menta, verde e sálvia; Josefin Sans fina em caixa alta nos títulos, Nunito Sans no texto */
+:root {
+  --tijolo: #f4f3ee;
+  --menta-clara: #c9efd8;
+  --menta: #89bb94;
+  --verde: #4fa77a;
+  --salvia: #759d7b;
+  --salvia-texto: #4b7055;
+  --pedra: #cacbbf;
+  --grafite: #555a58;
+  --terracota: #c8643b;
+  --madeira: #a26b42;
+  --noite: #121c17;
+
+  --fundo: var(--tijolo);
+  --caixa: #ffffff;
+  --tinta: #2e3532;
+  --tinta-suave: #4f5653;
+  --marca: var(--salvia-texto);
+  --bt-fundo: var(--salvia-texto);
+  --bt-tinta: #ffffff;
+  --linha: rgba(46, 53, 50, .16);
+
+  --f-tit: "Josefin Sans", system-ui, sans-serif;
+  --f-txt: "Nunito Sans", system-ui, sans-serif;
+
+  /* forma própria: canto 4 em cima e 14 embaixo, como o ensō aberto */
+  --forma-bt: 4px 4px 14px 14px;
+  --topo-h: 76px;
+}
+:root[data-tema="escuro"] {
+  --fundo: var(--noite);
+  --caixa: #1b2821;
+  --tinta: #eef1ec;
+  --tinta-suave: #c3cbc5;
+  --marca: var(--menta-clara);
+  --bt-fundo: var(--menta-clara);
+  --bt-tinta: #14201a;
+  --linha: rgba(238, 241, 236, .18);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.6 var(--f-txt); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+
+.pular { position: absolute; left: 16px; top: -60px; background: var(--caixa); padding: 10px 14px; border-radius: 4px; z-index: 30; }
+.pular:focus { top: 12px; }
+
+/* ---------- botões ---------- */
+.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: var(--forma-bt);
+  font: 400 15px/1 var(--f-tit); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background-color .2s, transform .2s; }
+.bt-cheio { background: var(--bt-fundo); color: var(--bt-tinta); }
+.bt-cheio:hover { background: var(--verde); }
+.bt-cheio:active { transform: translateY(1px); }
+.bt-link { display: inline-flex; align-items: center; min-height: 44px; font: 400 15px/1 var(--f-tit); letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; color: var(--marca); border-bottom: 1px solid currentColor; }
+.ic-bt { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid var(--linha); border-radius: 6px; background: transparent; color: var(--tinta); cursor: pointer; }
+.ic-bt svg { width: 20px; height: 20px; }
+
+/* ---------- topo ---------- */
+.topo { position: fixed; inset: 0 0 auto; height: var(--topo-h); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 0 clamp(16px, 4vw, 56px); background: color-mix(in srgb, var(--fundo) 92%, transparent); border-bottom: 1px solid var(--linha);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.marca { color: var(--marca); display: block; }
+.marca-logo { display: block; height: 50px; width: auto; aspect-ratio: 490.3 / 386.2; }
+.menu-curto { display: flex; gap: 34px; margin-right: auto; margin-left: 28px; }
+.menu-curto a { font: 300 15px/1 var(--f-tit); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--tinta); padding: 14px 0; }
+.menu-curto a:hover { color: var(--marca); }
+.topo-acoes { display: flex; align-items: center; gap: 12px; }
+
+/* ---------- abertura ---------- */
+.abertura { position: relative; min-height: 100svh; padding-top: var(--topo-h); }
+.ab-foto img { width: 100%; height: calc(100svh - var(--topo-h)); object-fit: cover; object-position: 42% 50%; }
+.ab-txt { position: absolute; left: clamp(16px, 5vw, 72px); bottom: clamp(32px, 9vh, 96px); max-width: 640px; }
+
+/* a frase da casa em caixas brancas empilhadas, como "CONHEÇA A / VERTEBRALE," nas artes */
+.ab-tit { margin: 0 0 22px; font: 300 clamp(30px, 3.6vw, 50px)/1 var(--f-tit); letter-spacing: .04em; text-transform: uppercase; color: var(--salvia-texto); }
+.ab-tit span { display: table; background: #fff; padding: .26em .32em .14em; margin-bottom: 8px; }
+.ab-pe { background: var(--caixa); padding: 22px 24px 20px; max-width: 470px; border-left: 3px solid var(--menta); }
+.ab-lead { margin: 0 0 16px; color: var(--tinta-suave); font-size: 17px; }
+.ab-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+:root[data-tema="escuro"] .ab-tit { color: var(--salvia-texto); }
+
+/* ---------- celular ---------- */
+@media (max-width: 760px) {
+  :root { --topo-h: 64px; }
+  .menu-curto { display: none; }
+  .marca-logo { height: 42px; }
+  .topo .bt { padding: 0 16px; }
+  .abertura { min-height: 0; }
+  .ab-foto img { height: auto; aspect-ratio: 3 / 3.4; object-position: 50% 40%; }
+  .ab-txt { position: relative; left: auto; bottom: auto; margin: -232px 16px 0; max-width: none; }
+  .ab-tit { font-size: 30px; margin-bottom: 40px; }
+  .ab-tit span { margin-bottom: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  .ab-pe { padding: 18px 18px 18px; border-left-width: 3px; margin: 0 0 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bt { transition: none; } }

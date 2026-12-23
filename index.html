@@ -6,24 +6,22 @@
 <title>Vertebrale · Centro de Cuidado Integrado em Vitória (ES)</title>
 <meta name="description" content="Osteopatia, especialidades médicas, nutrição, massoterapia e mindfulness no mesmo endereço, na Praia do Canto, em Vitória (ES). Agendamento pelo WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14201a">
+<meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Onest:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap">
 <script>
 (function () {
-  var d = document.documentElement, q = location.search, t = null;
-  try { t = localStorage.getItem('vt3-tema'); } catch (e) {}
-  var mq = /[?&]modo=(claro|escuro)/.exec(q); if (mq) t = mq[1];
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('vt4-tema'); } catch (e) {}
+  var mq = /[?&]modo=(claro|escuro)/.exec(location.search); if (mq) t = mq[1];
   if (t === 'escuro' || t === 'claro') d.setAttribute('data-tema', t);
   d.classList.add('js');
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  d.classList.add('sem-vinheta');
-  if (calmo) d.classList.add('calmo');
 })();
 </script>
-<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css?v=42">
+<link rel="stylesheet" href="css/v41.css?v=42">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -41,301 +39,253 @@
     <svg class="marca-logo" viewBox="0 0 490.3 386.2" fill="currentColor" aria-hidden="true" focusable="false"><use href="#vt-logo"/></svg>
   </a>
   <nav class="menu-curto" aria-label="Seções">
-    <a href="#abertura">Onde você sente</a><a href="#frentes">As frentes</a><a href="#casa">A casa</a><a href="#visita">Visita</a>
+    <a href="#especialidades">Especialidades</a><a href="#casa">A casa</a><a href="#localizacao">Localização</a>
   </nav>
   <div class="topo-acoes">
-    <a class="bt bt-cheio bt-p" href="#agenda">Agendar</a>
-    <button class="ic-bt" id="modo" type="button" aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
-    <button class="menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i><i></i></button>
+    <a class="bt bt-cheio" href="#agenda">Agendar</a>
+    <button class="ic-bt" id="modo" type="button" aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
-<nav class="trilho-coluna" id="trilho-coluna" aria-label="Navegar pela coluna"></nav>
-
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
-  <div class="menu-fundo"></div>
-  <ol class="menu-lista">
-    <li class="li-exemplo"><span class="exemplo exemplo-p">EXEMPLO — SUBSTITUIR</span><a href="#abertura" data-ir><img decoding="async" src="assets/img/maca-costas-800w.webp" alt="" width="800" height="1200" loading="lazy"><span>Onde você sente</span></a></li>
-    <li><a href="#estilo" data-ir><img decoding="async" src="assets/img/passo-escuta.webp" alt="" width="1100" height="1650" loading="lazy"><span>Estilo de vida</span></a></li>
-    <li><a href="#frentes" data-ir><img decoding="async" src="assets/img/osteopatia-800.webp" alt="" width="534" height="800" loading="lazy"><span>As doze frentes</span></a></li>
-    <li><a href="#casa" data-ir><img decoding="async" src="assets/img/quadros-1700.webp" alt="" width="1700" height="1120" loading="lazy"><span>A casa</span></a></li>
-    <li><a href="#atendimento" data-ir><img decoding="async" src="assets/img/maca-1200.webp" alt="" width="1200" height="1200" loading="lazy"><span>O atendimento</span></a></li>
-    <li><a href="#respire" data-ir><img decoding="async" src="assets/img/agua-800.webp" alt="" width="533" height="800" loading="lazy"><span>Respire</span></a></li>
-    <li><a href="#agenda" data-ir><img decoding="async" src="assets/img/passo-frentes.webp" alt="" width="1100" height="1650" loading="lazy"><span>Agendar</span></a></li>
-    <li><a href="#visita" data-ir><img decoding="async" src="assets/img/parede-1300.webp" alt="" width="1300" height="975" loading="lazy"><span>Visita</span></a></li>
-  </ol>
-  <div class="menu-pe">
-    <p>R. Madeira de Freitas, 244 · sala 201<br>Praia do Canto · Vitória (ES)</p>
-    <button class="ic-bt" id="modo2" type="button" aria-label="Mudar o modo claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
-    <a class="bt bt-cheio" href="https://wa.me/5527988393868" target="_blank" rel="noopener">WhatsApp (27) 98839-3868</a>
-  </div>
-</div>
-
 <main id="conteudo">
 
-<!-- I · ABERTURA: a ideia central é a ferramenta (a coluna desenhada sobre as costas) -->
-<section class="abertura mat-noite" id="abertura" data-vert="C1" data-nome="Onde você sente" aria-labelledby="ab-tit">
-  <div class="grao" aria-hidden="true"></div>
-  <div class="ab-grade">
-    <div class="ab-txt">
-      <p class="ab-sub">osteopatia, fisioterapia e medicina do estilo de vida · Praia do Canto, Vitória · de bebês a adultos</p>
-      <h1 class="ab-tit" id="ab-tit"><span class="ln"><span>O cuidado</span></span> <span class="ln"><span>começa onde</span></span> <span class="ln"><span>você sente.</span></span></h1>
-      <p class="ab-lead">Toque a coluna. A casa mostra as frentes que cuidam dessa região: osteopatia, especialidades médicas, nutrição, massoterapia e mindfulness, no mesmo endereço.</p>
-    </div>
-    <div class="col-palco" id="col-palco">
-      <span class="exemplo">EXEMPLO — SUBSTITUIR</span>
-      <img decoding="async" class="col-foto" src="assets/img/maca-costas-1600w.webp" srcset="assets/img/maca-costas-800w.webp 800w, assets/img/maca-costas-1600w.webp 1600w" sizes="(max-width: 760px) 92vw, 420px" alt="Mãos de terapeuta sobre as costas de uma pessoa deitada na maca, com toalha" width="1600" height="2400" fetchpriority="high">
-      <canvas id="coluna-cv" data-x="0.565" data-y0="0.315" data-y1="0.76" data-tom="claro" aria-label="Coluna vertebral desenhada sobre as costas: toque numa vértebra para ver o nome" role="img"></canvas>
-      <p class="col-nome" id="coluna-nome" aria-live="polite"><b class="cn-cod"></b><span class="cn-txt"></span></p>
-      
-    </div>
-    <div class="col-res" id="col-res" aria-live="polite">
-        <h2 class="res-tit" id="res-tit">A lombar na casa</h2>
-        <details class="filtro" id="f-rotina">
-          <summary>Ou escolha pela rotina</summary>
-          <div class="filtro-lista" role="group" aria-label="A sua rotina">
-            <label class="op"><input type="checkbox" data-rotina="sentado"><span>Trabalho sentado</span></label>
-            <label class="op"><input type="checkbox" data-rotina="treino"><span>Depois do treino</span></label>
-            <label class="op"><input type="checkbox" data-rotina="sono"><span>Durmo mal</span></label>
-            <label class="op"><input type="checkbox" data-rotina="estresse"><span>Estresse</span></label>
-            <label class="op"><input type="checkbox" data-rotina="prato"><span>Alimentação</span></label>
-          </div>
-        </details>
-        <ol class="res-lista" id="res-lista"></ol>
-        <p class="res-nota">Uma orientação para a primeira conversa, não um diagnóstico.</p>
-        <a class="bt bt-cheio" id="res-bt" href="#agenda">Levar para a agenda</a>
-      </div>
-  </div>
-</section>
-
-<!-- II · MANIFESTO (tela cheia, a samambaia) -->
-<section class="manifesto" id="manifesto" data-entrada data-vert="C7" data-nome="Doze frentes" aria-labelledby="man-tit">
-  <span class="exemplo">EXEMPLO — SUBSTITUIR</span>
-  <picture class="man-foto">
-    <source media="(min-width: 761px)" srcset="assets/img/ab-paisagem-1800.webp 1800w, assets/img/ab-paisagem-3200.webp 3200w" sizes="100vw">
-    <img decoding="async" src="assets/img/ab-retrato-900.webp" srcset="assets/img/ab-retrato-900.webp 900w, assets/img/ab-retrato-1600.webp 1600w" sizes="160vw" alt="Costas de uma pessoa com uma folha de samambaia apoiada sobre a coluna" width="900" height="1350" loading="lazy">
+<!-- I · ABERTURA: a sala real de borda a borda, a frase da casa em caixas brancas como nas artes -->
+<section class="abertura" id="abertura" aria-labelledby="ab-tit">
+  <picture class="ab-foto">
+    <source media="(min-width: 761px)" srcset="assets/img/sala-2200.webp 2200w, assets/img/sala-3400.webp 3400w" sizes="100vw">
+    <img src="assets/img/sala-retrato-800.webp" srcset="assets/img/sala-retrato-800.webp 800w, assets/img/sala-retrato-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Sala de atendimento da Vertebrale: parede de tijolo branco, aparador de madeira, dois quadros, cacto e a maca" fetchpriority="high" decoding="async">
   </picture>
-  <div class="grao" aria-hidden="true"></div>
-  <div class="man-txt">
-    <h2 class="man-tit rv" id="man-tit">Doze frentes de cuidado, uma casa só.</h2>
-    <p class="lead rv">Desde 2008 na Praia do Canto, com nota 5,0 no Google em 673 avaliações. Cada frente tem o seu tempo, e todas cabem na mesma conversa sobre você.</p>
-  </div>
-</section>
-
-<!-- III · ESTILO DE VIDA (ferramenta) -->
-<section class="estilo mat-salvia" id="estilo" data-vert="T1" data-nome="Estilo de vida" data-entrada aria-labelledby="estilo-tit">
-  <div class="es-grade">
-    <div class="es-cab">
-      <h2 class="tit-g rv" id="estilo-tit">Seis pilares, uma rotina inteira.</h2>
-      <p class="es-esp rv">Medicina do estilo de vida</p>
-      <p class="lead rv">A Vertebrale se apresenta como “a 1ª clínica de Medicina do Estilo de Vida do Espírito Santo”. A medicina do estilo de vida olha seis pilares do dia a dia. Toque um pilar para ver as frentes da casa que cuidam dele.</p>
-    </div>
-    <div class="pilares" role="group" aria-label="Os seis pilares">
-      <button type="button" class="pilar" data-pilar="prato" aria-pressed="false"><strong>Alimentação</strong><span>o que vai ao prato e quando</span></button>
-      <button type="button" class="pilar" data-pilar="mov" aria-pressed="false"><strong>Movimento</strong><span>o corpo que se mexe todo dia</span></button>
-      <button type="button" class="pilar" data-pilar="sono" aria-pressed="false"><strong>Sono</strong><span>a noite que prepara o dia</span></button>
-      <button type="button" class="pilar" data-pilar="estresse" aria-pressed="false"><strong>Estresse</strong><span>a pausa que a agenda esquece</span></button>
-      <button type="button" class="pilar" data-pilar="relacoes" aria-pressed="false"><strong>Relações</strong><span>as pessoas em volta</span></button>
-      <button type="button" class="pilar" data-pilar="risco" aria-pressed="false"><strong>Hábitos de risco</strong><span>tabaco, álcool e excessos</span></button>
-    </div>
-    <div class="es-res" id="es-res" aria-live="polite"><p class="es-vazio">Escolha um pilar.</p></div>
-  </div>
-</section>
-
-<!-- IV · AS FRENTES (trilho de 12 painéis) -->
-<section class="frentes mat-linho" id="frentes" data-vert="T3" data-nome="As frentes" data-entrada aria-labelledby="frentes-tit">
-  <div class="sec-cab sec-cab-linha">
-    <div>
-      <h2 class="tit-g rv" id="frentes-tit">Cada frente com o seu tempo.</h2>
-    </div>
-    <div class="nav-trilho">
-      <span class="contador" aria-live="polite"><b id="fr-n">01</b> / <span id="fr-t">12</span></span>
-      <button type="button" class="seta-bt" id="fr-ant" aria-label="Frente anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-      <button type="button" class="seta-bt" id="fr-prox" aria-label="Próxima frente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <details class="filtro fr-filtro" id="fr-filtro"><summary>Filtrar as frentes <span id="fr-filtro-n">todas</span></summary><div class="filtro-lista" id="fr-abas" role="group" aria-label="Grupos de frentes"></div></details>
-  <div class="trilho fr-trilho" id="fr-trilho" tabindex="0" aria-label="As doze frentes, role para o lado"></div>
-</section>
-
-<!-- V · EM CADA FASE -->
-<section class="fases mat-papel" id="fases" data-vert="T6" data-nome="Em cada fase" data-entrada aria-labelledby="fases-tit">
-  <div class="sec-cab">
-    <h2 class="tit-g rv" id="fases-tit">Do primeiro mês à maturidade.</h2>
-    <p class="lead rv">A osteopatia, a origem da casa, atende de bebês a adultos, gestantes incluídas. As outras frentes entram conforme a fase.</p>
-  </div>
-  <ol class="fases-lista">
-    <li><h3>Bebês</h3><p>Osteopatia com o tempo e o toque que essa fase pede.</p><small>osteopatia</small></li>
-    <li><h3>Gestação</h3><p>Cuidado manual durante a gestação, junto com a nutrição.</p><small><span>osteopatia</span> <span>· nutrição</span></small></li>
-    <li><h3>Vida adulta</h3><p>Trabalho, treino, sono e alimentação na mesma conversa.</p><small>as doze frentes</small></li>
-    <li><h3>Maturidade</h3><p>Um olhar para a pessoa inteira, com as especialidades por perto.</p><small><span>geriatria</span> <span>· reumatologia</span> <span>· fisioterapia</span></small></li>
-  </ol>
-</section>
-
-<!-- IV · A CASA -->
-<section class="casa mat-tijolo" id="casa" data-entrada data-vert="T8" data-nome="A casa" aria-labelledby="casa-tit">
-  <div class="sec-cab sec-cab-linha">
-    <div>
-      <h2 class="tit-g rv" id="casa-tit">Tijolo branco, quadros e madeira.</h2>
-    </div>
-    <div class="nav-trilho">
-      <span class="contador" aria-live="polite"><b id="casa-n">01</b> / <span id="casa-t">07</span></span>
-      <button type="button" class="seta-bt" id="casa-ant" aria-label="Foto anterior da casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-      <button type="button" class="seta-bt" id="casa-prox" aria-label="Próxima foto da casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <div class="trilho" id="casa-trilho" tabindex="0" aria-label="Fotos da casa, role para o lado">
-    <figure class="cartao c-largo"><img decoding="async" src="assets/img/sala-2200.webp" srcset="assets/img/sala-1200.webp 1200w, assets/img/sala-2200.webp 2200w" sizes="(max-width: 760px) 88vw, 920px" alt="A sala de atendimento: maca, aparador de madeira, quadros e parede de tijolo branco" width="2200" height="1469" loading="lazy"><figcaption><em>A sala</em> Maca, aparador e luz de abajur.</figcaption></figure>
-    <blockquote class="cartao c-voz"><p>O local é lindo e acolhedor.</p><footer><span class="estrelas" aria-label="5 estrelas">★★★★★</span> Google · há 5 meses</footer></blockquote>
-    <figure class="cartao"><img decoding="async" src="assets/img/quadros-1700.webp" alt="Dois quadros botânicos na parede de tijolo" width="1700" height="1120" loading="lazy"><figcaption><em>Os quadros</em> Folhas e montanhas, em terracota.</figcaption></figure>
-    <blockquote class="cartao c-voz"><p>O espaço da Vertebrale é lindo e muito aconchegante! Recomendo!</p><footer><span class="estrelas" aria-label="5 estrelas">★★★★★</span> Google · há 1 ano</footer></blockquote>
-    <figure class="cartao"><img decoding="async" src="assets/img/maca-1200.webp" srcset="assets/img/maca-1200.webp 1200w, assets/img/maca-2300.webp 2300w" sizes="(max-width: 760px) 88vw, 460px" alt="A maca de atendimento" width="1200" height="1200" loading="lazy"><figcaption><em>A maca</em> Onde a osteopatia acontece.</figcaption></figure>
-    <figure class="cartao c-largo"><img decoding="async" src="assets/img/aparador-2000.webp" alt="O aparador de madeira com abajur" width="2000" height="1000" loading="lazy"><figcaption><em>O aparador</em> Madeira, luz baixa, nada de pressa.</figcaption></figure>
-    <blockquote class="cartao c-voz"><p>Clínica de alto padrão de atendimento tanto de qualidade dos serviços como de experiência do cliente. Sou paciente e indico com frequência!</p><footer><span class="estrelas" aria-label="5 estrelas">★★★★★</span> Google · há 9 meses</footer></blockquote>
-    <figure class="cartao c-alto"><img decoding="async" src="assets/img/cacto-1000.webp" alt="Um cacto num vaso, no canto da sala" width="1000" height="2200" loading="lazy"><figcaption><em>O canto</em> Verde em cada sala.</figcaption></figure>
-    <figure class="cartao"><img decoding="async" src="assets/img/parede-2400.webp" srcset="assets/img/parede-1300.webp 1300w, assets/img/parede-2400.webp 2400w" sizes="(max-width: 760px) 88vw, 613px" alt="O símbolo da Vertebrale em metal, na parede da recepção" width="2400" height="1800" loading="lazy"><figcaption><em>A recepção</em> O ensō na parede.</figcaption></figure>
-    <blockquote class="cartao c-voz"><p>O espaço de atendimento é super charmoso e acolhedor. Recomendo!</p><footer><span class="estrelas" aria-label="5 estrelas">★★★★★</span> Google · há 3 anos</footer></blockquote>
-  </div>
-</section>
-
-<!-- V · O ATENDIMENTO -->
-<section class="atend mat-madeira" id="atendimento" data-entrada data-vert="T12" data-nome="O atendimento" aria-labelledby="atend-tit">
-  <div class="grao" aria-hidden="true"></div>
-  <div class="at-grade">
-    <div class="at-txt">
-      <h2 class="tit-g rv" id="atend-tit">Do 2º andar para dentro.</h2>
-      <ol class="passos" id="passos">
-        <li><button type="button" class="passo" aria-pressed="true" data-img="passo-chegada.webp" data-alt="Uma manta clara e folhas de planta, na luz da janela"><b>I</b><span><strong>A chegada</strong>Sala 201, no 2º andar. A recepção recebe e a casa pede calma.</span></button></li>
-        <li><button type="button" class="passo" aria-pressed="false" data-img="passo-escuta.webp" data-alt="Mãos de terapeuta sobre o ombro"><b>II</b><span><strong>A escuta</strong>A primeira conversa olha a rotina inteira, não só o ponto que incomoda.</span></button></li>
-        <li><button type="button" class="passo" aria-pressed="false" data-img="passo-frentes.webp" data-alt="Fisioterapeuta orienta um exercício com um bastão"><b>III</b><span><strong>As frentes conversam</strong>Quando faz sentido, outra frente da casa entra no seu cuidado.</span></button></li>
-        <li><button type="button" class="passo" aria-pressed="false" data-img="passo-ritmo.webp" data-alt="Mãos de terapeuta nas costas, na luz clara"><b>IV</b><span><strong>O seu ritmo</strong>Os próximos passos são combinados com você.</span></button></li>
-      </ol>
-    <div class="at-vozes">
-        <blockquote><p>Sempre uma ótima experiência, desde o atendimento na hora do agendamento até a realização da consulta.</p><footer>Google · há 2 anos</footer></blockquote>
-        <blockquote><p>Atendimento de excelência e qualidade!! A doutora tem muito conhecimento e atende dentro do horário e com muito acolhimento!</p><footer>Google · há 7 meses</footer></blockquote>
-        <blockquote><p>O atendimento foi perfeito! Com muito profissionalismo e preparo, sempre acolhedora e simpática.</p><footer>Google · há 3 meses</footer></blockquote>
-        <blockquote><p>A clínica é excelente. Fui atendida pela doutora e ela sempre pontual e extremamente competente no atendimento. Indico muito!</p><footer>Google · há 1 ano</footer></blockquote>
+  <div class="ab-txt">
+    <h1 class="ab-tit" id="ab-tit"><span>Ao entrar</span> <span>por esta porta,</span> <span>permita-se</span> <span>ser cuidado.</span></h1>
+    <div class="ab-pe">
+      <p class="ab-lead">Osteopatia, especialidades médicas, nutrição, massoterapia e mindfulness no mesmo endereço, na Praia do Canto, em Vitória.</p>
+      <div class="ab-acoes">
+        <a class="bt bt-cheio" href="#agenda">Agendar pelo WhatsApp</a>
+        <a class="bt-link" href="#especialidades">Conheça a Vertebrale</a>
       </div>
     </div>
-    <figure class="arco"><img decoding="async" id="arco-img" src="assets/img/passo-chegada.webp" alt="Uma manta clara e folhas de planta, na luz da janela" width="1100" height="1650" loading="lazy"><figcaption id="arco-leg">A chegada</figcaption></figure>
   </div>
 </section>
 
-<!-- VI · RESPIRE (ferramenta) -->
-<section class="respire" id="respire" data-entrada data-vert="L2" data-nome="Respire" aria-labelledby="respire-tit">
-  <picture><source media="(min-width: 761px)" srcset="assets/img/agua-paisagem-1800.webp 1800w, assets/img/agua-paisagem-3200.webp 3200w" sizes="100vw"><img decoding="async" class="resp-fundo" src="assets/img/agua-retrato-1600w.webp" alt="" width="1600" height="2400" loading="lazy"></picture>
-  <div class="grao" aria-hidden="true"></div>
-  <div class="resp-txt">
-    <h2 class="tit-g rv" id="respire-tit">Antes de marcar, respire um minuto.</h2>
-    <p class="lead rv">Quatro segundos para entrar, dois para segurar, seis para sair. Siga o círculo.</p>
-    <p class="rot resp-leg rv">Mindfulness, uma das frentes</p>
-  </div>
-  <div class="resp-palco">
-    <svg class="resp-enso" id="resp-enso" viewBox="0 0 276 269.5" fill="currentColor" aria-hidden="true" focusable="false"><use href="#vt-simbolo"/></svg>
-    <p class="resp-fase" id="resp-fase" aria-live="polite">Pronto</p>
-    <button type="button" class="bt bt-vidro" id="resp-bt" aria-pressed="false">Respirar um minuto</button>
-    <p class="resp-ciclos"><b id="resp-n">0</b> de 5 respirações</p>
+<!-- II · ESPECIALIDADES: o bloco sálvia com letra branca das artes; as frentes em quatro famílias, só texto -->
+<section class="esp" id="especialidades" aria-labelledby="esp-tit">
+  <div class="faixa">
+    <h2 class="esp-tit" id="esp-tit"><span class="esp-tit-linha">Conheça nossas</span> <span class="esp-tit-bloco">Especialidades</span></h2>
+    <p class="esp-lead">Doze frentes no mesmo endereço, que conversam entre si quando faz sentido.</p>
+    <div class="esp-grupos">
+      <div class="esp-grupo">
+        <h3>Corpo em movimento</h3>
+        <ul>
+          <li><strong>Osteopatia</strong><span>A origem da casa, desde 2008. Avaliação e cuidado manual que olham o corpo como um todo, de bebês a adultos.</span><span class="conv">Conversa com a fisioterapia e a massoterapia.</span></li>
+          <li><strong>Fisioterapia</strong><span>Avaliação individual e um plano de movimento acompanhado pela equipe.</span><span class="conv">Conversa com a osteopatia e a reumatologia.</span></li>
+          <li><strong>Massoterapia</strong><span>Massagens terapêuticas e relaxantes, numa sala preparada para isso.</span><span class="conv">Conversa com a osteopatia e o mindfulness.</span></li>
+        </ul>
+      </div>
+      <div class="esp-grupo">
+        <h3>Alimentação e metabolismo</h3>
+        <ul>
+          <li><strong>Nutrição</strong><span>Uma consulta que olha os hábitos, não só o prato, e monta um plano para a sua rotina.</span><span class="conv">Conversa com a endocrinologia e a cardiologia.</span></li>
+          <li><strong>Endocrinologia</strong><span>Consulta médica de endocrinologia, em diálogo com a nutrição.</span><span class="conv">Conversa com a nutrição.</span></li>
+          <li><strong>Cardiologia</strong><span>Consulta médica de cardiologia, como parte do cuidado com o estilo de vida.</span><span class="conv">Conversa com a nutrição e o sono.</span></li>
+        </ul>
+      </div>
+      <div class="esp-grupo">
+        <h3>Especialidades médicas</h3>
+        <ul>
+          <li><strong>Reumatologia</strong><span>Consulta médica de reumatologia, no mesmo endereço da osteopatia e da fisioterapia.</span><span class="conv">Conversa com a fisioterapia.</span></li>
+          <li><strong>Geriatria</strong><span>Consulta médica de geriatria, com olhar para a pessoa inteira.</span><span class="conv">Conversa com todas as frentes.</span></li>
+          <li><strong>Infectologia</strong><span>Consulta médica de infectologia.</span><span class="conv">No mesmo endereço das outras frentes.</span></li>
+        </ul>
+      </div>
+      <div class="esp-grupo">
+        <h3>Mente e descanso</h3>
+        <ul>
+          <li><strong>Psiquiatria</strong><span>Consulta médica de psiquiatria, com escuta e acompanhamento.</span><span class="conv">Conversa com o sono e o mindfulness.</span></li>
+          <li><strong>Medicina do sono</strong><span>Consulta médica dedicada ao sono e à rotina de descanso.</span><span class="conv">Conversa com a psiquiatria e o mindfulness.</span></li>
+          <li><strong>Mindfulness</strong><span>Práticas e turmas de meditação mindfulness, em encontros na clínica.</span><span class="conv">Conversa com a massoterapia e o sono.</span></li>
+        </ul>
+      </div>
+    </div>
+    <a class="bt-link esp-mapa" href="#mapa">Não sabe por onde começar? Veja o mapa do cuidado</a>
   </div>
 </section>
 
-<!-- VII · QUEM ASSINA -->
-<section class="assina mat-papel" id="assina" data-entrada data-vert="L4" data-nome="Quem assina" aria-labelledby="assina-tit">
-  <div class="as-grade">
-    <div class="as-txt">
-      <h2 class="tit-g rv" id="assina-tit">“Ao entrar por esta porta, permita-se ser cuidado.”</h2>
-      <p class="lead rv">É o que diz a placa da recepção, assinada por Deborah e Isabella. A casa se apresenta como a das “primeiras mulheres osteopatas do Espírito Santo” e cuida desde 2008.</p>
-      <ul class="as-equipe">
-        <li><b>Osteopatia e fisioterapia</b> a origem da casa</li>
-        <li><b>Especialidades médicas</b> endocrinologia, cardiologia, reumatologia, geriatria, psiquiatria, sono e infectologia</li>
-        <li><b>Nutrição, massoterapia e mindfulness</b> o dia a dia do cuidado</li>
+<!-- III · MAPA DO CUIDADO: a coluna em pontos, como o desenho da marca; a escolha leva à agenda -->
+<section class="mapa" id="mapa" aria-labelledby="mapa-tit">
+  <div class="faixa mapa-grade">
+    <div class="mapa-cab">
+      <h2 class="mapa-tit" id="mapa-tit">Mapa do cuidado</h2>
+      <p class="mapa-lead">Toque onde incomoda ou no momento da rotina. A página mostra por onde a casa costuma começar.</p>
+    </div>
+    <div class="mapa-corpo">
+      <div class="mapa-coluna">
+        <svg class="mapa-pontos" viewBox="0 0 40 290" aria-hidden="true" focusable="false">
+          <g data-seg="C"><circle cx="22" cy="10" r="5"/><circle cx="20" cy="26" r="5"/><circle cx="18" cy="42" r="5"/><circle cx="17" cy="58" r="5"/></g>
+          <g data-seg="T"><circle cx="17" cy="78" r="6"/><circle cx="18" cy="96" r="6"/><circle cx="20" cy="114" r="6"/><circle cx="22" cy="132" r="6"/><circle cx="23" cy="150" r="6"/></g>
+          <g data-seg="L"><circle cx="22" cy="172" r="7"/><circle cx="20" cy="192" r="7"/><circle cx="18" cy="212" r="7"/></g>
+          <g data-seg="S"><circle cx="18" cy="236" r="6"/><circle cx="20" cy="254" r="5"/><circle cx="22" cy="270" r="4"/><circle cx="23" cy="283" r="3"/></g>
+        </svg>
+        <div class="mapa-regioes" role="group" aria-label="Onde incomoda">
+          <button type="button" class="mp-bt" data-k="C" aria-pressed="true">Pescoço e ombros</button>
+          <button type="button" class="mp-bt" data-k="T" aria-pressed="false">Costas e postura</button>
+          <button type="button" class="mp-bt" data-k="L" aria-pressed="false">A lombar</button>
+          <button type="button" class="mp-bt" data-k="S" aria-pressed="false">Quadril e sacro</button>
+        </div>
+      </div>
+      <p class="mapa-rot-leg" id="mapa-rot-leg">Ou pelo momento da rotina</p>
+      <div class="mapa-rotina" role="group" aria-labelledby="mapa-rot-leg">
+        <button type="button" class="mp-bt" data-k="sentado" aria-pressed="false">Trabalho sentado</button>
+        <button type="button" class="mp-bt" data-k="treino" aria-pressed="false">Depois do treino</button>
+        <button type="button" class="mp-bt" data-k="sono" aria-pressed="false">Quando o sono falha</button>
+        <button type="button" class="mp-bt" data-k="estresse" aria-pressed="false">Rotina de estresse</button>
+        <button type="button" class="mp-bt" data-k="prato" aria-pressed="false">Alimentação</button>
+      </div>
+    </div>
+    <div class="mapa-res" id="mapa-res" aria-live="polite">
+      <h3 class="mapa-res-tit" id="mapa-res-tit">Pescoço e ombros</h3>
+      <ol class="mapa-lista" id="mapa-lista">
+        <li><strong>Osteopatia</strong><span>Conversa com a fisioterapia e a massoterapia.</span></li>
+        <li><strong>Fisioterapia</strong><span>Conversa com a osteopatia e a reumatologia.</span></li>
+        <li><strong>Massoterapia</strong><span>Conversa com a osteopatia e o mindfulness.</span></li>
+        <li><strong>Mindfulness</strong><span>Conversa com a massoterapia e o sono.</span></li>
+      </ol>
+      <p class="mapa-nota">Uma orientação para a primeira conversa, não um diagnóstico.</p>
+      <a class="bt bt-cheio" id="mapa-levar" href="#agenda" data-frente="Osteopatia">Levar para a agenda</a>
+    </div>
+  </div>
+</section>
+
+<!-- IV · A CASA: mosaico das fotos reais da clínica, com o que os pacientes dizem do espaço -->
+<section class="casa" id="casa" aria-labelledby="casa-tit">
+  <div class="faixa">
+    <h2 class="casa-tit" id="casa-tit">Quem chega fala do espaço</h2>
+    <div class="casa-mosaico">
+      <figure class="cm cm-quadros"><img src="assets/img/quadros-900.webp" srcset="assets/img/quadros-900.webp 900w, assets/img/quadros-1700.webp 1700w" sizes="(min-width: 900px) 50vw, 100vw" width="900" height="593" alt="Dois quadros com montanhas e folhas em tons de terra na parede de tijolo branco" loading="lazy" decoding="async"></figure>
+      <blockquote class="cm cm-voz"><p>“O espaço da Vertebrale é lindo e muito aconchegante! Recomendo!”</p><cite>Avaliação no Google · há 1 ano</cite></blockquote>
+      <figure class="cm cm-cacto"><img src="assets/img/cacto-560.webp" srcset="assets/img/cacto-560.webp 560w, assets/img/cacto-1000.webp 1000w" sizes="(min-width: 900px) 25vw, 50vw" width="560" height="1232" alt="Cacto alto ao lado de uma almofada com folhas azuis" loading="lazy" decoding="async"></figure>
+      <figure class="cm cm-maca"><img src="assets/img/maca-800.webp" srcset="assets/img/maca-800.webp 800w, assets/img/maca-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="800" height="800" alt="Maca de atendimento com lençóis brancos, pia e luminária laranja ao fundo" loading="lazy" decoding="async"></figure>
+      <blockquote class="cm cm-voz cm-voz-b"><p>“O local é lindo e acolhedor.”</p><cite>Avaliação no Google · há 5 meses</cite></blockquote>
+      <figure class="cm cm-aparador"><img src="assets/img/aparador-1100.webp" srcset="assets/img/aparador-1100.webp 1100w, assets/img/aparador-2000.webp 2000w" sizes="(min-width: 900px) 50vw, 100vw" width="1100" height="550" alt="Aparador de madeira com difusor, elefante de madeira e luminária laranja" loading="lazy" decoding="async"></figure>
+      <blockquote class="cm cm-voz cm-voz-c"><p>“O espaço de atendimento é super charmoso e acolhedor. Recomendo!”</p><cite>Avaliação no Google · há 3 anos</cite></blockquote>
+      <figure class="cm cm-parede"><img src="assets/img/parede-1200.webp" srcset="assets/img/parede-1200.webp 1200w, assets/img/parede-2400.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="900" alt="Parede da recepção com a marca da Vertebrale em metal e duas arandelas" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- V · QUEM ASSINA: a placa da recepção e a assinatura desenhada -->
+<section class="assina" id="assina" aria-labelledby="assina-tit">
+  <div class="faixa assina-grade">
+    <figure class="assina-placa">
+      <img src="assets/img/placa-600.webp" srcset="assets/img/placa-600.webp 600w, assets/img/placa-800.webp 800w, assets/img/placa-1400.webp 1400w" sizes="(min-width: 900px) 34vw, 100vw" width="600" height="1493" alt="Placa da recepção: Ao entrar por esta porta, permita-se ser cuidado. Sinta-se acolhido e respeitado. Assinada por Deborah e Isabella" loading="lazy" decoding="async">
+    </figure>
+    <div class="assina-txt">
+      <div class="assina-traco" role="img" aria-label="Assinatura de Deborah e Isabella"></div>
+      <h2 class="assina-tit" id="assina-tit">Quem assina a casa</h2>
+      <p class="assina-lead">É o que diz a placa da recepção, assinada por Deborah e Isabella. A casa se apresenta como a das “primeiras mulheres osteopatas do Espírito Santo” e cuida desde 2008.</p>
+      <ul class="assina-equipe">
+        <li><strong>Osteopatia e fisioterapia</strong><span>A origem da casa.</span></li>
+        <li><strong>Especialidades médicas</strong><span>Endocrinologia, cardiologia, reumatologia, geriatria, psiquiatria, sono e infectologia.</span></li>
+        <li><strong>Nutrição, massoterapia e mindfulness</strong><span>O dia a dia do cuidado.</span></li>
       </ul>
-      <blockquote class="as-voz"><p>As profissionais são pessoas sensíveis, experientes e constantemente se atualizam em suas áreas.</p><footer>Avaliação no Google · há 3 anos · nota 5,0 em 673</footer></blockquote>
+      <div class="exemplo" role="img" aria-label="Lugar da foto da equipe, exemplo a substituir"><span>Foto da equipe</span><b>EXEMPLO — SUBSTITUIR</b></div>
     </div>
   </div>
 </section>
 
-<!-- IX · AGENDA (ferramenta) -->
-<section class="agenda mat-noite" id="agenda" data-entrada data-vert="S" data-nome="Agendar" aria-labelledby="agenda-tit">
-  <div class="grao" aria-hidden="true"></div>
-  <div class="ag-grade">
-    <div class="ag-intro">
-      <h2 class="tit-g rv" id="agenda-tit">Escolha a frente, o dia e a hora.</h2>
-      <p class="lead rv">O pedido chega pronto no WhatsApp da recepção, que confirma o horário com você. Segunda a sexta, das 8h às 19h.</p>
+<!-- VI · AVALIAÇÕES: a nota grande e as falas sobre o atendimento -->
+<section class="notas" id="avaliacoes" aria-labelledby="notas-tit">
+  <div class="faixa notas-grade">
+    <h2 class="notas-tit" id="notas-tit"><span class="notas-num">5,0</span> <span class="notas-leg">de nota no Google, em 673 avaliações</span></h2>
+    <ul class="notas-lista">
+      <li><p>“Clínica de alto padrão de atendimento tanto de qualidade dos serviços como de experiência do cliente. Sou paciente e indico com frequência!”</p><span>há 9 meses</span></li>
+      <li><p>“Sempre uma ótima experiência, desde o atendimento na hora do agendamento até a realização da consulta.”</p><span>há 2 anos</span></li>
+      <li><p>“Atendimento de excelência e qualidade!! A doutora tem muito conhecimento e atende dentro do horário e com muito acolhimento!”</p><span>há 7 meses</span></li>
+      <li><p>“Ela foi muito atenciosa, paciente, me escutou e não teve pressa. Fez um avaliação completa dos meus hábitos, não só os nutricionais.”</p><span>sobre a nutrição</span></li>
+      <li><p>“As profissionais são pessoas sensíveis, experientes e constantemente se atualizam em suas áreas.”</p><span>há 3 anos</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- VII · AGENDA: o pedido montado aqui chega pronto ao WhatsApp da recepção -->
+<section class="agenda" id="agenda" aria-labelledby="agenda-tit">
+  <div class="faixa agenda-grade">
+    <div class="agenda-cab">
+      <h2 class="agenda-tit" id="agenda-tit">Escolha o horário, a recepção confirma</h2>
+      <p class="agenda-lead">O pedido chega pronto no WhatsApp da recepção, que confirma o horário com você. Segunda a sexta, das 8h às 19h.</p>
     </div>
-    <form class="ag" id="ag" novalidate>
-      <ol class="ag-passos" aria-label="Etapas">
-        <li class="on" data-p="1">Frente</li><li data-p="2">Dia</li><li data-p="3">Hora</li><li data-p="4">Você</li>
-      </ol>
-      <fieldset class="ag-etapa on" data-etapa="1"><legend>Que cuidado você procura?</legend><details class="filtro ag-filtro" id="ag-filtro"><summary>Frente <span id="ag-filtro-n">escolha uma</span></summary><div class="filtro-lista" id="ag-frentes" role="group" aria-label="Frentes"></div></details></fieldset>
-      <fieldset class="ag-etapa" data-etapa="2"><legend>Qual dia fica bom?</legend><div class="ag-dias" id="ag-dias" role="group" aria-label="Dias"></div></fieldset>
-      <fieldset class="ag-etapa" data-etapa="3"><legend>Em que hora?</legend><div class="ag-chips" id="ag-horas" role="group" aria-label="Horários"></div></fieldset>
-      <fieldset class="ag-etapa" data-etapa="4"><legend>Como chamamos você?</legend>
-        <label class="campo"><span>Seu nome</span><input id="ag-nome" name="nome" autocomplete="given-name" required></label>
-        <label class="campo"><span>Algo que a recepção deva saber (opcional)</span><textarea id="ag-obs" name="obs" rows="2"></textarea></label>
-        <div class="ag-previa"><p class="rot">A mensagem</p><p id="ag-msg"></p></div>
-      </fieldset>
-      <div class="ag-pe">
-        <button type="button" class="bt bt-linha" id="ag-voltar" hidden>Voltar</button>
-        <button type="button" class="bt bt-cheio" id="ag-seguir" disabled>Continuar</button>
-        <a class="bt bt-cheio" id="ag-enviar" href="https://wa.me/5527988393868" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
-      </div>
+    <form class="agenda-form" id="agenda-form" novalidate>
+      <label class="campo"><span>Frente</span>
+        <select id="ag-frente" name="frente">
+          <option>Osteopatia</option><option>Fisioterapia</option><option>Massoterapia</option><option>Nutrição</option><option>Endocrinologia</option><option>Cardiologia</option><option>Reumatologia</option><option>Geriatria</option><option>Infectologia</option><option>Psiquiatria</option><option>Medicina do sono</option><option>Mindfulness</option><option>Ainda não sei</option>
+        </select>
+      </label>
+      <fieldset class="campo"><legend>Dia</legend><div class="ag-opcoes" id="ag-dias"></div></fieldset>
+      <fieldset class="campo"><legend>Horário de preferência</legend><div class="ag-opcoes" id="ag-horas"></div></fieldset>
+      <label class="campo"><span>Seu nome</span><input id="ag-nome" name="nome" type="text" autocomplete="name"></label>
+      <label class="campo"><span>Algo que a recepção deva saber (opcional)</span><textarea id="ag-obs" name="obs" rows="2"></textarea></label>
+      <div class="ag-previa"><span>A mensagem que vai</span><p id="ag-msg">Olá! Vim pelo site e gostaria de agendar uma consulta.</p></div>
+      <a class="bt ag-enviar" id="ag-enviar" href="https://wa.me/5527988393868?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
     </form>
   </div>
 </section>
 
-<!-- X · VISITA -->
-<section class="visita mat-pedra" id="visita" data-entrada data-vert="S" data-nome="Visita" aria-labelledby="visita-tit">
-  <div class="vi-grade">
-    <div class="vi-txt">
-      <h2 class="tit-g rv" id="visita-tit">Madeira de Freitas, 244.</h2>
-      <p class="vi-end">Sala 201, 2º andar · Praia do Canto · Vitória (ES) · 29055-320</p>
-      <dl class="vi-horas"><div><dt>Segunda a sexta</dt><dd>8h às 19h</dd></div><div><dt>Sábado e domingo</dt><dd>fechado</dd></div></dl>
-      <p class="vi-agora" id="vi-agora"></p>
-      <div class="vi-bts"><a class="bt bt-cheio" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Madeira%20de%20Freitas%2C%20244%20-%20Praia%20do%20Canto%2C%20Vit%C3%B3ria%20-%20ES%2C%2029055-320" target="_blank" rel="noopener">Traçar a rota</a><a class="bt bt-linha" href="tel:+5527988393868">Ligar (27) 98839-3868</a></div>
+<!-- VIII · LOCALIZAÇÃO: a arte da clínica — título fino, pino menta, o fio com o círculo e a palavra vazada -->
+<section class="local" id="localizacao" aria-labelledby="local-tit">
+  <div class="faixa local-caixa">
+    <span class="local-fio" aria-hidden="true"></span>
+    <div class="local-cab">
+      <h2 class="local-tit" id="local-tit"><span>Localização</span> <span>Vertebrale</span></h2>
+      <svg class="local-pino" viewBox="0 0 64 84" aria-hidden="true" focusable="false"><path d="M32 2C15.4 2 2 15.2 2 31.6 2 53.8 32 82 32 82s30-28.2 30-50.4C62 15.2 48.6 2 32 2zm0 42.4c-7 0-12.6-5.6-12.6-12.6S25 19.2 32 19.2s12.6 5.6 12.6 12.6S39 44.4 32 44.4z"/></svg>
     </div>
-    <div class="vi-mapa" id="vi-mapa">
-      <svg class="vi-desenho" viewBox="0 0 600 440" aria-hidden="true"><g class="ruas"><path d="M-10 120 L620 60"/><path d="M-10 300 L620 250"/><path d="M120 -10 L180 460"/><path d="M380 -10 L430 460"/><path d="M-10 420 L620 380"/></g><path class="mar" d="M470 -10 C520 120 560 220 620 300 L620 -10Z"/></svg>
-      <div class="vi-pino" aria-hidden="true"><svg viewBox="0 0 276 269.5" fill="currentColor" aria-hidden="true" focusable="false"><use href="#vt-simbolo"/></svg><span>Vertebrale</span></div>
-      <button type="button" class="bt bt-vidro vi-carregar" id="vi-carregar" aria-pressed="false">Abrir o mapa do Google</button>
+    <div class="local-corpo">
+      <address class="local-end">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Madeira%20de%20Freitas%2C%20244%20-%20Praia%20do%20Canto%2C%20Vit%C3%B3ria%20-%20ES%2C%2029055-320" target="_blank" rel="noopener"><strong>R. Madeira de Freitas, 244</strong><span>Sala 201, 2º andar · Praia do Canto · Vitória (ES) · <span class="nq">29055-320</span></span></a>
+      </address>
+      <div class="local-hora">
+        <p class="local-agora" id="local-agora">Segunda a sexta, das 8h às 19h</p>
+        <dl><div><dt>Segunda a sexta</dt><dd>8h às 19h</dd></div><div><dt>Sábado e domingo</dt><dd>Fechado</dd></div></dl>
+      </div>
+      <div class="local-acoes">
+        <a class="bt bt-cheio" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Madeira%20de%20Freitas%2C%20244%20-%20Praia%20do%20Canto%2C%20Vit%C3%B3ria%20-%20ES%2C%2029055-320" target="_blank" rel="noopener">Traçar a rota</a>
+        <a class="bt bt-borda" href="tel:+5527988393868">Ligar&nbsp;<span class="nq">(27) 98839-3868</span></a>
+      </div>
     </div>
+    <p class="local-vazada" aria-hidden="true">Vertebrale</p>
+    <svg class="local-enso" viewBox="213.1 163.7 276 269.5" fill="currentColor" aria-hidden="true" focusable="false"><use href="#vt-p-simb"/></svg>
   </div>
 </section>
 
-<!-- XI · PERGUNTAS -->
-<section class="perguntas mat-linho" id="perguntas" data-entrada data-vert="S" data-nome="Perguntas" aria-labelledby="perg-tit">
-  <div class="pg-grade">
-    <div class="pg-cab"><h2 class="tit-g rv" id="perg-tit">O que mais perguntam.</h2></div>
-    <div class="pg-lista">
-      <details><summary>Como faço para agendar?</summary><p>Pelo caderno de horários desta página ou direto no WhatsApp (27) 98839-3868. A recepção confirma o horário com você.</p></details>
+<!-- IX · PERGUNTAS -->
+<section class="perg" id="perguntas" aria-labelledby="perg-tit">
+  <div class="faixa perg-grade">
+    <h2 class="perg-tit" id="perg-tit">Perguntas de quem vem pela primeira vez</h2>
+    <div class="perg-lista">
+      <details><summary>Como faço para agendar?</summary><p>Pela <a href="#agenda">agenda desta página</a> ou direto no WhatsApp (27) 98839-3868. A recepção confirma o horário com você.</p></details>
       <details><summary>Dá para combinar mais de uma frente?</summary><p>Sim. Esse é o jeito da casa: as frentes ficam no mesmo endereço e conversam entre si quando faz sentido.</p></details>
       <details><summary>Onde fica e como subo?</summary><p>R. Madeira de Freitas, 244, sala 201, no 2º andar, na Praia do Canto, em Vitória.</p></details>
       <details><summary>Qual é o horário?</summary><p>De segunda a sexta, das 8h às 19h.</p></details>
-      <details><summary>Atendem bebês e gestantes?</summary><p>Sim. A osteopatia da casa atende de bebês a adultos, gestantes incluídas. Pergunte no WhatsApp pelo melhor horário.</p></details>
+      <details><summary>Atendem bebês e gestantes?</summary><p>Sim. A osteopatia da casa atende de bebês a adultos, gestantes incluídas. Pergunte pelo melhor horário quando fizer o pedido na agenda.</p></details>
       <details><summary>As consultas médicas também são aí?</summary><p>Sim. As especialidades médicas ficam no mesmo endereço da osteopatia, da fisioterapia e da nutrição.</p></details>
-      <details><summary>Atendem por convênio?</summary><p>Pergunte no WhatsApp, com a frente que você procura. A recepção explica as opções de cada uma.</p></details>
+      <details><summary>Atendem por convênio?</summary><p>Depende da frente. Diga qual frente você procura e a recepção explica as opções de cada uma.</p><a class="bt-link perg-wa" href="https://wa.me/5527988393868?text=Ol%C3%A1!%20Queria%20saber%20se%20voc%C3%AAs%20atendem%20pelo%20meu%20conv%C3%AAnio.%20A%20frente%20que%20procuro%20%C3%A9%3A%20" target="_blank" rel="noopener">Perguntar sobre convênio no WhatsApp</a></details>
     </div>
   </div>
-</section>
-
-<!-- XII · FECHO -->
-<section class="fecho mat-noite" id="fecho" data-vert="S" data-nome="Fim" aria-labelledby="fecho-tit">
-  <h2 class="fecho-tit rv" id="fecho-tit">O próximo passo é um horário.</h2>
-  <a class="bt bt-cheio rv" href="#agenda">Escolher um horário</a>
 </section>
 
 </main>
 
-<footer class="rodape mat-noite">
-  <div class="rd-grade">
-    <div><a class="rd-logo" href="#abertura" aria-label="Vertebrale, voltar ao início"><svg viewBox="0 0 490.3 386.2" fill="currentColor" aria-hidden="true" focusable="false"><use href="#vt-logo"/></svg></a></div>
-    <div><p class="rot">Endereço</p><p>R. Madeira de Freitas, 244, sala 201<br>Praia do Canto, Vitória (ES)</p></div>
-    <div><p class="rot">Contato</p><p><a class="rd-link" href="https://wa.me/5527988393868" target="_blank" rel="noopener">WhatsApp (27) 98839-3868</a><a class="rd-link" href="https://www.instagram.com/vertebrale_/" target="_blank" rel="noopener">Instagram @vertebrale_</a></p></div>
-    <div><p class="rot">Horário</p><p>Segunda a sexta, 8h às 19h</p></div>
+<!-- X · RODAPÉ -->
+<footer class="rodape">
+  <div class="faixa rodape-grade">
+    <svg class="rodape-logo" viewBox="0 0 490.3 386.2" fill="currentColor" role="img" aria-label="Vertebrale"><use href="#vt-logo"/></svg>
+    <div class="rodape-col"><h2>Endereço</h2><p>R. Madeira de Freitas, 244, sala 201<br>Praia do Canto · Vitória (ES)<br>29055-320</p></div>
+    <div class="rodape-col"><h2>Contato</h2>
+      <a class="rodape-lk" href="https://wa.me/5527988393868?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">WhatsApp (27) 98839-3868</a>
+      <a class="rodape-lk" href="https://www.instagram.com/vertebrale_/" target="_blank" rel="noopener">Instagram @vertebrale_</a>
+    </div>
+    <div class="rodape-col"><h2>Horário</h2><p>Segunda a sexta, das 8h às 19h<br>Sábado e domingo, fechado</p></div>
   </div>
-  <p class="rd-pe">Vertebrale · Vitória (ES) · <a class="rd-link" href="#abertura">Voltar ao topo ↑</a></p>
+  <p class="rodape-pe faixa">Prévia para aprovação · © 2026</p>
 </footer>
-
-<script src="js/coluna.js" defer></script>
-<script src="js/v3.js" defer></script>
+<script src="js/v4.js?v=42" defer></script>
 </body>
 </html>
