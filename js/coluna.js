@@ -1,4 +1,4 @@
-/* Vertebrale v3 · a coluna (física da v1.2, que para sozinha). A coluna: 7 cervicais, 12 torácicas, 5 lombares e o sacro, vistos de lado, no traço fino do ensō.
+/* Vertebrale · a coluna (a física para sozinha). A coluna: 7 cervicais, 12 torácicas, 5 lombares e o sacro, vistos de lado, no traço fino do ensō.
    Ela flexiona com a velocidade da rolagem e com o arrasto (mola amortecida) e volta sozinha ao repouso.
    O toque numa vértebra mostra só o nome dela. Com movimento reduzido, a coluna fica parada. */
 (function () {

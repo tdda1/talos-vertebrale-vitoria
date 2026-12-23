@@ -1,4 +1,4 @@
-/* Vertebrale v3 · esboço de direção: vinheta, topo, menu de tela cheia, trilho da coluna, ferramenta "onde você sente",
+/* Vertebrale · topo, menu de tela cheia, trilho da coluna, ferramenta "onde você sente",
    frentes, trilhos, passos, respiração, avaliações, agenda (mensagem pronta no WhatsApp), mapa sob demanda e entradas. */
 (function () {
   'use strict';
@@ -8,17 +8,10 @@
   var calmo = d.classList.contains('calmo');
   var WA = '5527988393868';
 
-  /* ——— vinheta: 12 vértebras sobem, o ensō se desenha em volta, o nome entra; a saída abre um círculo (prazo 2,2 s, vigia 3 s) ——— */
+  /* ——— entrada da página (sem vinheta) ——— */
   var feito = false;
-  function pronto() { if (feito) return; feito = true; d.classList.add('pronto'); var v = $('#vinheta'); if (v) v.classList.add('fim'); try { sessionStorage.setItem('vt3-vinheta', '1'); } catch (e) {} }
-  if (d.classList.contains('sem-vinheta')) requestAnimationFrame(function () { requestAnimationFrame(pronto); });
-  else {
-    var g = $('#vin-vert');
-    if (g) for (var i = 0; i < 12; i++) { var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); var w = 13 + i * 0.9; r.setAttribute('x', -w / 2 + Math.sin(i * 0.55 + 0.4) * 5); r.setAttribute('y', -58 + i * 10); r.setAttribute('width', w); r.setAttribute('height', 7); r.setAttribute('rx', 3); r.style.animationDelay = (0.5 - i * 0.04) + 's'; g.appendChild(r); }
-    var nm = $('.vin-nome'); if (nm) { nm.innerHTML = nm.textContent.split('').map(function (c, k) { return '<span style="animation-delay:' + (1.05 + k * 0.035).toFixed(3) + 's">' + c + '</span>'; }).join(''); }
-    setTimeout(pronto, 2200); setTimeout(pronto, 3000);
-    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, pronto, { once: true, passive: true }); });
-  }
+  function pronto() { if (feito) return; feito = true; d.classList.add('pronto'); }
+  requestAnimationFrame(function () { requestAnimationFrame(pronto); });
 
   /* ——— tema ——— */
   var modo = $('#modo');
@@ -35,24 +28,42 @@
   var topo = $('#topo'), ab = $('#abertura');
   var escuras = [].slice.call(document.querySelectorAll('.mat-noite, .respire'));
   function topoEstado() {
-    topo.classList.toggle('solido', ab.getBoundingClientRect().bottom < 90);
+    topo.classList.toggle('solido', scrollY > 8 || ab.getBoundingClientRect().bottom < 90);
     var sob = escuras.some(function (s) { var r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
     topo.classList.toggle('escuro', sob);
   }
 
   /* ——— menu de tela cheia ——— */
   var mb = $('#menu-bt'), menu = $('#menu');
+  // com o menu aberto, o resto da página fica inerte; no topo só o botão Fechar segue vivo
+  function foraDoMenu() {
+    var fora = $$('main, footer, .pular, #trilho-coluna');
+    $$('#topo > *, .topo-acoes > *').forEach(function (el) { if (el !== mb && !el.contains(mb)) fora.push(el); });
+    return fora;
+  }
   function menuAbrir(sim) {
     d.classList.toggle('menu-aberto', sim);
     mb.setAttribute('aria-expanded', sim ? 'true' : 'false');
     menu.setAttribute('aria-hidden', sim ? 'false' : 'true');
     mb.querySelector('span').textContent = sim ? 'Fechar' : 'Menu';
     document.body.style.overflow = sim ? 'hidden' : '';
+    foraDoMenu().forEach(function (el) { if (sim) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
     if (sim) { var a = menu.querySelector('a'); setTimeout(function () { a && a.focus(); }, 300); }
+  }
+  // Tab e Shift+Tab giram entre o botão Fechar e os itens do menu, sem sair dele
+  function giro() {
+    return [mb].concat($$('#menu a[href], #menu button').filter(function (el) { return !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; }));
   }
   mb.addEventListener('click', function () { menuAbrir(!d.classList.contains('menu-aberto')); });
   $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { menuAbrir(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.classList.contains('menu-aberto')) { menuAbrir(false); mb.focus(); } });
+  document.addEventListener('keydown', function (e) {
+    if (!d.classList.contains('menu-aberto')) return;
+    if (e.key === 'Escape') { menuAbrir(false); mb.focus(); return; }
+    if (e.key !== 'Tab') return;
+    var g = giro(), i = g.indexOf(document.activeElement);
+    e.preventDefault();
+    g[i < 0 ? (e.shiftKey ? g.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + g.length) % g.length].focus();
+  });
 
   /* ——— trilho da coluna: uma vértebra por seção ——— */
   var secs = $$('main > section[data-vert]');
@@ -71,7 +82,7 @@
   function aoRolar() { if (agendado) return; agendado = true; requestAnimationFrame(function () { agendado = false; topoEstado(); trilhoEstado(); }); }
   addEventListener('scroll', aoRolar, { passive: true }); addEventListener('resize', aoRolar); aoRolar();
 
-  /* ——— selo e horário (fuso de Vitória) ——— */
+  /* ——— horário (fuso de Vitória) ——— */
   function agoraES() {
     var p = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
     var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
@@ -79,8 +90,7 @@
     return { dia: dia, h: +o.hour + (+o.minute) / 60 };
   }
   var ag = agoraES(), aberto = ag.dia >= 1 && ag.dia <= 5 && ag.h >= 8 && ag.h < 19;
-  if (aberto) { $('#selo-tit').textContent = 'Aberto agora'; $('#selo-sub').textContent = 'até as 19h'; }
-  $('#vi-agora').textContent = aberto ? 'Aberto agora, até as 19h.' : (ag.dia >= 1 && ag.dia <= 5 && ag.h < 8 ? 'Abre hoje às 8h.' : 'Fechado agora. Abre no próximo dia útil, às 8h.');
+    $('#vi-agora').textContent = aberto ? 'Aberto agora, até as 19h.' : (ag.dia >= 1 && ag.dia <= 5 && ag.h < 8 ? 'Abre hoje às 8h.' : 'Fechado agora. Abre no próximo dia útil, às 8h.');
 
   /* ——— dados das frentes ——— */
   var F = [
@@ -114,50 +124,58 @@
     prato: ['Alimentação', ['nutricao', 'endocrinologia', 'cardiologia']]
   };
   var resLista = $('#res-lista'), resTit = $('#res-tit'), escolhaCol = null;
-  function caminho(chave) {
+  function caminho(chave, inicial) {
     var c = CAMINHO[chave]; if (!c) return;
     escolhaCol = c;
-    resTit.innerHTML = c[0] + ' <em>na casa</em>';
+    resTit.textContent = c[0] + ' na casa';
     resLista.innerHTML = c[1].map(function (id) { var f = porId(id); return '<li><img decoding="async" src="assets/img/' + f.img + '-800.webp" alt="" width="80" height="80" loading="lazy"><span><b>' + f.nome + '</b><small>' + f.conv + '</small></span></li>'; }).join('');
-    agFrente(c[1][0], true);
+    if (!inicial) agFrente(c[1][0], true);
   }
-  resLista.innerHTML = '<li class="res-vazio">As frentes aparecem aqui, com o caminho de cuidado.</li>';
-  document.addEventListener('vt-regiao', function (e) { $$('[data-rotina]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); caminho(e.detail); });
+  // o card abre preenchido com a lombar; a escolha na coluna ou na rotina troca o caminho
+  document.addEventListener('vt-regiao', function (e) { $$('[data-rotina]').forEach(function (b) { b.checked = false; }); caminho(e.detail); });
   $$('[data-rotina]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $$('[data-rotina]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    b.addEventListener('change', function () {
+      $$('[data-rotina]').forEach(function (x) { if (x !== b) x.checked = false; });
       if (window.vtColuna) window.vtColuna.limpar();
-      caminho(b.dataset.rotina);
+      caminho(b.checked ? b.dataset.rotina : 'L');
     });
   });
 
   /* ——— IV · frentes: 12 painéis, cada um com foto, texto e agendar; abas por grupo ——— */
   var abas = $('#fr-abas'), ftr = $('#fr-trilho');
-  abas.innerHTML = GR.map(function (g, k) { return '<button type="button" class="chip" role="tab" data-g="' + g[0] + '" aria-selected="' + (k === 0) + '">' + g[1] + '</button>'; }).join('');
+  abas.innerHTML = GR.slice(1).map(function (g) { return '<label class="op"><input type="checkbox" data-g="' + g[0] + '"><span>' + g[1] + '</span></label>'; }).join('');
   ftr.innerHTML = F.map(function (f, k) {
     var w = DIM[f.img][0], hh = DIM[f.img][1];
     return '<article class="fr-cartao" id="frente-' + f.id + '" data-g="' + f.g + '"><figure class="fr-foto"><img decoding="async" src="assets/img/' + f.img + '-1600.webp" srcset="assets/img/' + f.img + '-800.webp ' + Math.round(w / 2) + 'w, assets/img/' + f.img + '-1600.webp ' + w + 'w" sizes="(max-width: 760px) 80vw, 360px" alt="" width="' + w + '" height="' + hh + '" loading="lazy"></figure>' +
-      '<p class="fr-n">' + String(k + 1).padStart(2, '0') + ' · ' + GR.filter(function (g) { return g[0] === f.g; })[0][1] + '</p><h3 class="fr-nome">' + f.nome + '</h3><p class="fr-desc">' + f.txt + '</p><p class="fr-conversa">' + f.conv + '</p>' +
+      '<h3 class="fr-nome">' + f.nome + '</h3><p class="fr-n">' + GR.filter(function (g) { return g[0] === f.g; })[0][1] + '</p><p class="fr-desc">' + f.txt + '</p><p class="fr-conversa">' + f.conv + '</p>' +
       (f.voz ? '<blockquote class="fr-voz"><p>' + f.voz + '</p><footer>Avaliação no Google · há 2 anos</footer></blockquote>' : '') +
       '<a class="bt bt-linha fr-agendar" href="#agenda" data-frente="' + f.id + '">Agendar ' + f.nome.toLowerCase() + '</a></article>';
   }).join('');
-  abas.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return; var grupo = b.dataset.g;
-    $$('button', abas).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-    $$('.fr-cartao', ftr).forEach(function (c) { c.hidden = grupo !== 'todas' && c.dataset.g !== grupo; });
+  // grupos marcados mostram só as suas frentes; nenhum marcado mostra as doze
+  abas.addEventListener('change', function () {
+    var on = $$('input:checked', abas).map(function (x) { return x.dataset.g; });
+    $('#fr-filtro-n').textContent = on.length ? on.length + (on.length > 1 ? ' grupos' : ' grupo') : 'todas';
+    $$('.fr-cartao', ftr).forEach(function (c) { c.hidden = on.length > 0 && on.indexOf(c.dataset.g) < 0; });
+    var tot = $('#fr-t'); if (tot) tot.textContent = String($$('.fr-cartao:not([hidden])', ftr).length).padStart(2, '0');
     ftr.scrollTo({ left: 0, behavior: calmo ? 'auto' : 'smooth' }); ftr.dispatchEvent(new Event('scroll'));
   });
   ftr.addEventListener('click', function (e) { var a = e.target.closest('.fr-agendar'); if (a) agFrente(a.dataset.frente); });
+  // o botão de agendar aparece quando o cartão está quase inteiro na tela (sem alvo cortado na borda do trilho)
+  if ('IntersectionObserver' in window) {
+    var ioF = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('perto', e.intersectionRatio > 0.6); }); }, { root: ftr, threshold: [0, 0.6, 1] });
+    $$('.fr-cartao', ftr).forEach(function (c) { ioF.observe(c); });
+    d.classList.add('com-perto');
+  }
 
   /* ——— III · estilo de vida: pilar → frentes ——— */
   var PIL = { prato: ['nutricao', 'endocrinologia', 'cardiologia'], mov: ['fisioterapia', 'osteopatia', 'massoterapia'], sono: ['sono', 'psiquiatria', 'mindfulness'], estresse: ['mindfulness', 'massoterapia', 'psiquiatria'], relacoes: ['psiquiatria', 'mindfulness', 'geriatria'], risco: ['cardiologia', 'psiquiatria', 'infectologia'] };
   var esRes = $('#es-res');
-  $$('.pilar').forEach(function (b) {
-    b.addEventListener('click', function () {
+  function pilar(b) {
       $$('.pilar').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      esRes.innerHTML = '<p class="rot">' + b.querySelector('strong').textContent + ' na casa</p><ul>' + PIL[b.dataset.pilar].map(function (id) { var f = porId(id); return '<li><a href="#frente-' + f.id + '">' + f.nome + '</a></li>'; }).join('') + '</ul>';
-    });
-  });
+      esRes.innerHTML = '<p class="es-res-tit">' + b.querySelector('strong').textContent + ' na casa</p><ul>' + PIL[b.dataset.pilar].map(function (id) { var f = porId(id); return '<li><a href="#frente-' + f.id + '">' + f.nome + '</a></li>'; }).join('') + '</ul>';
+  }
+  $$('.pilar').forEach(function (b) { b.addEventListener('click', function () { pilar(b); }); });
+  pilar($('.pilar'));
 
   /* ——— trilhos com contador ——— */
   function trilho(id, n, ant, prox) {
@@ -205,7 +223,7 @@
   /* ——— IX · agenda ——— */
   var etapa = 1, esc = { frente: null, dia: null, hora: null };
   var agF = $('#ag-frentes'), agD = $('#ag-dias'), agH = $('#ag-horas');
-  agF.innerHTML = F.map(function (f) { return '<button type="button" class="chip" data-f="' + f.id + '" aria-pressed="false">' + f.nome + '</button>'; }).join('');
+  agF.innerHTML = F.map(function (f) { return '<label class="op"><input type="checkbox" data-f="' + f.id + '"><span>' + f.nome + '</span></label>'; }).join('');
   var DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   var dias = [], dt = new Date(); dt.setHours(12, 0, 0, 0);
   if (!(ag.dia >= 1 && ag.dia <= 5 && ag.h < 17)) dt.setDate(dt.getDate() + 1);
@@ -216,9 +234,14 @@
   var HS = ['8h', '9h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', 'Qualquer hora'];
   agH.innerHTML = HS.map(function (h) { return '<button type="button" class="chip" data-h="' + h + '" aria-pressed="false">' + h + '</button>'; }).join('');
   function marcar(cont, attr, val) { $$('button', cont).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === String(val) ? 'true' : 'false'); }); }
-  function agFrente(id, quieto) { esc.frente = id; marcar(agF, 'f', id); if (!quieto || etapa === 1) atualizar(); }
+  function agFrente(id, quieto) {
+    esc.frente = id || null;
+    $$('input', agF).forEach(function (x) { x.checked = x.dataset.f === id; });
+    $('#ag-filtro-n').textContent = id ? porId(id).nome : 'escolha uma';
+    if (!quieto || etapa === 1) atualizar();
+  }
   window.agFrente = agFrente;
-  agF.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { agFrente(b.dataset.f); } });
+  agF.addEventListener('change', function (e) { var b = e.target; if (b.dataset.f) agFrente(b.checked ? b.dataset.f : null); });
   agD.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { esc.dia = +b.dataset.d; marcar(agD, 'd', esc.dia); atualizar(); } });
   agH.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { esc.hora = b.dataset.h; marcar(agH, 'h', esc.hora); atualizar(); } });
   var seguir = $('#ag-seguir'), voltar = $('#ag-voltar'), enviar = $('#ag-enviar'), nome = $('#ag-nome'), obs = $('#ag-obs');
@@ -248,6 +271,7 @@
   enviar.addEventListener('click', function (e) { if (enviar.getAttribute('aria-disabled') === 'true') { e.preventDefault(); nome.focus(); } });
   $('#res-bt').addEventListener('click', function () { if (escolhaCol) agFrente(escolhaCol[1][0]); etapa = esc.frente ? 2 : 1; atualizar(); });
   atualizar();
+  caminho('L', true);
 
   /* ——— X · mapa sob demanda ——— */
   $('#vi-carregar').addEventListener('click', function () {
@@ -257,9 +281,9 @@
     $('#vi-mapa').appendChild(f); b.hidden = true;
   });
 
-  /* ——— entradas e o ensō do fecho ——— */
+  /* ——— entradas ——— */
   if ('IntersectionObserver' in window && !calmo) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.rv, #fecho-enso, [data-entrada]').forEach(function (el) { io.observe(el); });
-  } else $$('.rv, #fecho-enso, [data-entrada]').forEach(function (el) { el.classList.add('vis'); });
+    $$('.rv, [data-entrada]').forEach(function (el) { io.observe(el); });
+  } else $$('.rv, [data-entrada]').forEach(function (el) { el.classList.add('vis'); });
 })();
