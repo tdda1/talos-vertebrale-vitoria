@@ -842,3 +842,8 @@ html:not([data-tema="escuro"]) .mat-salvia .es-esp { color: #1a5036; }
 .com-perto .fr-cartao:not(.perto) .fr-agendar { visibility: hidden; }
 .topo.solido { background: color-mix(in srgb, var(--linho) 97%, transparent); }
 .topo.solido.escuro { background: rgba(17, 27, 22, .96); }
+/* v3.9: no menu, o selo EXEMPLO herdava a letra grande de .menu-lista span e cobria o texto; fica pequeno, sob o nome */
+.menu-lista .exemplo-p { font: 600 14px/1.2 var(--f-txt); letter-spacing: .04em; left: 80px; top: auto; bottom: 4px; padding: 2px 6px; }
+/* v3.10: com o celular deitado ou baixo (320x568), o menu passava da tela e os últimos itens não recebiam o toque; começa sob o topo (64 px) e rola por dentro, com o fundo fixo na tela toda */
+.menu { top: 64px; padding-top: 46px; overflow-y: auto; overscroll-behavior: contain; }
+.menu-fundo { position: fixed; }
